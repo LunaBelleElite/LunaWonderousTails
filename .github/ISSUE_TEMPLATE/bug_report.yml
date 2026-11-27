@@ -1,0 +1,48 @@
+name: Bug report
+description: Something's not working right
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting this. If you can, attach your Dalamud log (type `/xllog` in game, or find it in the XIVLauncher folder).
+  - type: input
+    id: version
+    attributes:
+      label: Luna Wondrous Tails version
+      description: Shown in the plugin installer (`/xlplugins`) next to the plugin name.
+      placeholder: ver-1.0.0.1
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you see, and what did you expect to see instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: What were you doing when it happened? For a wrong or missing percentage, say how many stickers were on your book and how many Second Chance points you had.
+      placeholder: |
+        1. Open the Wondrous Tails book
+        2. ...
+    validations:
+      required: false
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log file
+      description: Drag and drop the log file here, or paste the relevant lines. For a problem with the odds or the duty list, type `/lwt snapshot` first and include the lines it adds to the log.
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you submit
+      options:
+        - label: I checked existing issues and didn't see this one already reported.
+          required: true

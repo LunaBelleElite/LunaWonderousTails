@@ -1,0 +1,21 @@
+#!/bin/sh
+# pre-push hook: scans the commits and annotated tags being pushed for AI
+# attribution marks. Git feeds it "<local ref> <local sha> <remote ref> <remote sha>"
+# lines on stdin. Fails CLOSED: a missing checker blocks the push.
+root="$(git rev-parse --show-toplevel 2>/dev/null)"
+checker="$root/scripts/check-no-ai-attribution.sh"
+if [ -z "$root" ] || [ ! -f "$checker" ]; then
+  echo "pre-push: scripts/check-no-ai-attribution.sh is missing, so pushes are blocked." >&2
+  echo "Fix: restore it (git checkout -- scripts/check-no-ai-attribution.sh). Skipping hooks is forbidden by the project rule." >&2
+  exit 1
+fi
+status=0
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ -n "$local_sha" ] || continue
+  bash "$checker" --push-range "$local_sha" "$remote_sha" || status=1
+done
+if [ "$status" -ne 0 ]; then
+  echo "Fix: rewrite the offending commits/tags (amend or rebase) before pushing. Skipping hooks (--no-verify) is forbidden by the project rule." >&2
+  exit 1
+fi
+exit 0

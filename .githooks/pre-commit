@@ -1,0 +1,14 @@
+#!/bin/sh
+# pre-commit hook: rejects staged additions (and a git identity) carrying an
+# AI attribution mark. Fails CLOSED: a missing checker blocks the commit.
+root="$(git rev-parse --show-toplevel 2>/dev/null)"
+checker="$root/scripts/check-no-ai-attribution.sh"
+if [ -z "$root" ] || [ ! -f "$checker" ]; then
+  echo "pre-commit: scripts/check-no-ai-attribution.sh is missing, so commits are blocked." >&2
+  echo "Fix: restore it (git checkout -- scripts/check-no-ai-attribution.sh). Skipping hooks is forbidden by the project rule." >&2
+  exit 1
+fi
+if ! bash "$checker" --staged; then
+  echo "Fix: remove the marks from the staged lines (or fix git config user.name/user.email). Skipping hooks (--no-verify) is forbidden by the project rule." >&2
+  exit 1
+fi

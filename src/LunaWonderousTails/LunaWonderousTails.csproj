@@ -1,0 +1,20 @@
+<Project Sdk="Dalamud.NET.Sdk/15.0.0">
+
+  <PropertyGroup>
+    <AssemblyName>LunaWonderousTails</AssemblyName>
+    <RootNamespace>LunaWonderousTails</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Version>1.0.0.2</Version>
+    <Name>Luna Wondrous Tails</Name>
+    <Author>LunaBelleElite</Author>
+    <Punchline>Keep-or-shuffle odds and open-slot duties for Wondrous Tails.</Punchline>
+    <Description>Shows the odds of 1, 2 and 3 lines beside the Wondrous Tails reward tiers, says whether a Shuffle improves your chance of at least one line, and lists the unlocked duties that fill each open slot.</Description>
+    <Tags>wondrous tails;khloe;odds;duties</Tags>
+    <RepoUrl>https://github.com/LunaBelleElite/LunaWonderousTails</RepoUrl>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\LunaWonderousTails.Core\LunaWonderousTails.Core.csproj" />
+  </ItemGroup>
+
+</Project>

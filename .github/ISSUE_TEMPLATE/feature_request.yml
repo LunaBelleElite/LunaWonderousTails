@@ -1,0 +1,29 @@
+name: Feature idea
+description: Suggest something Luna Wondrous Tails doesn't do yet
+title: "[Idea]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the idea. The plugin only reads the game and draws on screen, so ideas that need it to click or change anything in the game can't be done.
+  - type: textarea
+    id: idea
+    attributes:
+      label: What's the idea?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What's it for?
+      description: What would it help you do?
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you submit
+      options:
+        - label: I checked existing issues and didn't see this one already suggested.
+          required: true

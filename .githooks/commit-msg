@@ -1,0 +1,14 @@
+#!/bin/sh
+# commit-msg hook: rejects a commit message carrying an AI attribution mark.
+# Fails CLOSED: a missing checker blocks the commit rather than allowing it.
+root="$(git rev-parse --show-toplevel 2>/dev/null)"
+checker="$root/scripts/check-no-ai-attribution.sh"
+if [ -z "$root" ] || [ ! -f "$checker" ]; then
+  echo "commit-msg: scripts/check-no-ai-attribution.sh is missing, so commits are blocked." >&2
+  echo "Fix: restore it (git checkout -- scripts/check-no-ai-attribution.sh). Skipping hooks is forbidden by the project rule." >&2
+  exit 1
+fi
+if ! bash "$checker" --message "$1"; then
+  echo "Fix: reword the message to remove the AI attribution marks. Skipping hooks (--no-verify) is forbidden by the project rule." >&2
+  exit 1
+fi
