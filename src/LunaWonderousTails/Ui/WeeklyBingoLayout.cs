@@ -14,12 +14,6 @@ internal static class WeeklyBingoLayout
 {
     public const string AddonName = "WeeklyBingo";
 
-    /// <summary>
-    /// Observed 2026-11-27 with /lwt addons: the Second Chance dialog (Retry and Shuffle) is its own window. It was the
-    /// only window in the visible list with the dialog open and absent with it closed: x=1366 y=461 scale=1.5.
-    /// </summary>
-    public const string SecondChanceDialogAddonName = "WeeklyBingoBonusInfo";
-
     /// <summary>Observed 2026-11-25: the "1 Line" reward tier label.</summary>
     public const uint TierOneLabelNodeId = 78;
 

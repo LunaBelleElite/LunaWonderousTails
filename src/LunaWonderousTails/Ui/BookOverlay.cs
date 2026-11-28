@@ -75,10 +75,6 @@ internal sealed unsafe class BookOverlay : IDisposable
         var addon = (AtkUnitBase*)addonPtr.Address;
         if (addon == null) return;
 
-        // The Second Chance dialog is drawn over the reward box: hide the pills while it is open, show them again when it closes.
-        var dialog = gameGui.GetAddonByName(WeeklyBingoLayout.SecondChanceDialogAddonName);
-        if (!dialog.IsNull && dialog.IsReady && dialog.IsVisible) return;
-
         RefreshText();
         if (tierLines == null || verdictLine == null) return;
 
@@ -101,26 +97,38 @@ internal sealed unsafe class BookOverlay : IDisposable
         }
 
         var origin = ImGui.GetMainViewport().Pos;
+
+        // Work out all four pill rectangles first, so the pills can be hidden together.
+        // Any visible window drawn in front of the book that overlaps any pill (the Second Chance dialog, a
+        // support window, a tooltip) hides all four; they come back when it closes, moves away or the book is raised.
+        Span<Vector2> pillPos = stackalloc Vector2[labels.Length + 1];
+        Span<ScreenRect> pillRects = stackalloc ScreenRect[labels.Length + 1];
+        for (var k = 0; k < labels.Length; k++)
+        {
+            var scale = BookNodes.EffectiveScale(labels[k]);
+            pillPos[k] = origin + new Vector2(
+                labels[k]->ScreenX + labels[k]->Width * scale + GapPx * scale,
+                labels[k]->ScreenY + (labels[k]->Height * scale - PillHeight(scale)) * 0.5f);
+            pillRects[k] = PillRect(tierLines[k], scale, pillPos[k], origin);
+        }
+
+        // Above the first tier row: the gap between the guaranteed reward and "1 Line" is empty. Below the
+        // third row sits the reward box, which the line covered when it was drawn there.
+        var first = labels[0];
+        var firstScale = BookNodes.EffectiveScale(first);
+        var above = origin + new Vector2(first->ScreenX, first->ScreenY - PillHeight(firstScale) - 2f * firstScale);
+        pillPos[labels.Length] = above;
+        pillRects[labels.Length] = PillRect(verdictLine, firstScale, above, origin);
+
+        if (FrontWindows.CoversAnyPill(addon, pillRects)) return;
+
         var list = ImGui.GetBackgroundDrawList();
         ILockedImFont? locked = fontHandle.Available ? fontHandle.Lock() : null;
         try
         {
             for (var k = 0; k < labels.Length; k++)
-            {
-                var label = labels[k];
-                var scale = BookNodes.EffectiveScale(label);
-                var pillH = PillHeight(scale);
-                var pos = origin + new Vector2(
-                    label->ScreenX + label->Width * scale + GapPx * scale,
-                    label->ScreenY + (label->Height * scale - pillH) * 0.5f);
-                DrawPill(list, locked, scale, pos, tierLines[k], MoogleTheme.Gold);
-            }
+                DrawPill(list, locked, BookNodes.EffectiveScale(labels[k]), pillPos[k], tierLines[k], MoogleTheme.Gold);
 
-            // Above the first tier row: the gap between the guaranteed reward and "1 Line" is empty. Below the
-            // third row sits the reward box, which the line covered when it was drawn there.
-            var first = labels[0];
-            var firstScale = BookNodes.EffectiveScale(first);
-            var above = origin + new Vector2(first->ScreenX, first->ScreenY - PillHeight(firstScale) - 2f * firstScale);
             DrawPill(list, locked, firstScale, above, verdictLine, MoogleTheme.Cream);
         }
         finally
@@ -151,6 +159,15 @@ internal sealed unsafe class BookOverlay : IDisposable
             OverlayText.TierLine(3, odds, advice),
         ];
         verdictLine = OverlayText.VerdictLine(advice);
+    }
+
+    /// <summary>A pill's rectangle in screen pixels (without the viewport origin), sized as DrawPill will draw it.</summary>
+    private ScreenRect PillRect(string text, float scale, Vector2 pos, Vector2 origin)
+    {
+        var textSize = Measure(text, scale, fontHandle.Available);
+        var width = textSize.X + 2f * PadXPx * scale;
+        var height = textSize.Y + 2f * PadYPx * scale;
+        return new ScreenRect(pos.X - origin.X, pos.Y - origin.Y, width, height);
     }
 
     private float PillHeight(float scale) => (fontPx + 2f * PadYPx) * scale;
