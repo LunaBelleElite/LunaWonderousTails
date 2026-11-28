@@ -20,7 +20,11 @@ It only reads the game and draws on screen. It never writes to the game, clicks 
 
 If the plugin doesn't show up straight away, wait a few minutes and reopen the installer. GitHub can serve an older copy of the address for a short while after a release.
 
-Found a problem or have an idea? Open an issue at https://github.com/LunaBelleElite/LunaWonderousTails/issues.
+## Something not working right?
+
+[Open an issue](https://github.com/LunaBelleElite/LunaWonderousTails/issues) and tell me what happened.
+
+Would rather talk it through? Come find me on the [LunaPrograms Discord](https://discord.gg/64Gg9qdgsT). The FF14 Plugins section has a support channel for how-do-I questions and a bug-reports channel for things that are actually broken. The luna-wondrous-tails channel is for chatting about this plugin.
 
 ## Licence
 
