@@ -3,7 +3,7 @@
     "Author": "LunaBelleElite",
     "Name": "Luna Wondrous Tails",
     "InternalName": "LunaWonderousTails",
-    "AssemblyVersion": "1.0.0.6",
+    "AssemblyVersion": "1.0.0.7",
     "Description": "Shows the odds of 1, 2 and 3 lines beside the Wondrous Tails reward tiers, says whether a Shuffle improves your chance of at least one line, and lists the unlocked duties that fill each open slot.",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/LunaBelleElite/LunaWonderousTails",
@@ -20,9 +20,9 @@
     "LoadPriority": 0,
     "Punchline": "Keep-or-shuffle odds and open-slot duties for Wondrous Tails.",
     "AcceptsFeedback": true,
-    "DownloadLinkInstall": "https://github.com/LunaBelleElite/LunaWonderousTails/releases/download/ver-1.0.0.6/latest.zip",
-    "DownloadLinkUpdate": "https://github.com/LunaBelleElite/LunaWonderousTails/releases/download/ver-1.0.0.6/latest.zip",
-    "DownloadLinkTesting": "https://github.com/LunaBelleElite/LunaWonderousTails/releases/download/ver-1.0.0.6/latest.zip",
-    "LastUpdate": 1795909357
+    "DownloadLinkInstall": "https://github.com/LunaBelleElite/LunaWonderousTails/releases/download/ver-1.0.0.7/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/LunaBelleElite/LunaWonderousTails/releases/download/ver-1.0.0.7/latest.zip",
+    "DownloadLinkTesting": "https://github.com/LunaBelleElite/LunaWonderousTails/releases/download/ver-1.0.0.7/latest.zip",
+    "LastUpdate": 1796663497
   }
 ]

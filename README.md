@@ -12,7 +12,9 @@ It only reads the game and draws on screen. It never writes to the game, clicks 
 
 1. Open Dalamud settings with `/xlsettings` and go to the Experimental tab. Under "Custom Plugin Repositories", paste this address:
 
-   `https://raw.githubusercontent.com/LunaBelleElite/LunaWonderousTails/main/repo.json`
+   `https://raw.githubusercontent.com/LunaBelleElite/LunaPlugins/main/repo.json`
+
+   This one address carries all of my FFXIV plugins, so you only need to add it once.
 
 2. Enable the new entry and save.
 3. Open the plugin installer with `/xlplugins`, search for Luna Wondrous Tails and install it.

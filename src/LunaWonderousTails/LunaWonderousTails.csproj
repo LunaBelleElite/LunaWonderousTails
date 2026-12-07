@@ -4,7 +4,7 @@
     <AssemblyName>LunaWonderousTails</AssemblyName>
     <RootNamespace>LunaWonderousTails</RootNamespace>
     <ImplicitUsings>enable</ImplicitUsings>
-    <Version>1.0.0.6</Version>
+    <Version>1.0.0.7</Version>
     <Name>Luna Wondrous Tails</Name>
     <Author>LunaBelleElite</Author>
     <Punchline>Keep-or-shuffle odds and open-slot duties for Wondrous Tails.</Punchline>
